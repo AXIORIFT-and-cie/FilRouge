@@ -38,62 +38,11 @@ const faq = list => list.map(f => `<details class="faq"><summary>${esc(t(f.q))}<
 const hexPts = (cx, cy, R) => [0, 1, 2, 3, 4, 5].map(i => { const a = Math.PI / 180 * (60 * i - 90); return (cx + R * Math.cos(a)).toFixed(1) + ',' + (cy + R * Math.sin(a)).toFixed(1); }).join(' ');
 const cartTotal = () => S.cart.reduce((a, l) => a + PR(l.id).price * l.q, 0);
 
-/* ---------- illustrations ---------- */
-const rr = (x, y, w, h, r) => `M${x + r} ${y}H${x + w - r}A${r} ${r} 0 0 1 ${x + w} ${y + r}V${y + h - r}A${r} ${r} 0 0 1 ${x + w - r} ${y + h}H${x + r}A${r} ${r} 0 0 1 ${x} ${y + h - r}V${y + r}A${r} ${r} 0 0 1 ${x + r} ${y}Z`;
-const circ = (cx, cy, r) => `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
-const gearPath = (cx, cy, R1, R2, n) => { let d = ''; for (let i = 0; i < n * 4; i++) { const a = i / (n * 4) * Math.PI * 2; const r = (i % 4 < 2) ? R1 : R2; d += (i ? 'L' : 'M') + (cx + r * Math.cos(a)).toFixed(1) + ' ' + (cy + r * Math.sin(a)).toFixed(1); } return d + 'Z'; };
-const ART = {
-  keyring: () => `<path fill-rule="evenodd" d="${rr(44, 48, 62, 40, 12)} ${circ(56, 68, 6)}"/><circle cx="40" cy="52" r="22.6" fill="none" stroke="var(--red)" stroke-width="5"/>`,
-  stand: () => `<path d="M16 100H106V92H58L84 34 76 30 48 92H34V80H26V92H16Z"/><g transform="rotate(26.6 39 90)"><rect x="33" y="24" width="12" height="66" rx="3" fill="#1b2a6b"/><rect x="35" y="29" width="8" height="54" rx="1.5" fill="#5b6fc4"/></g>`,
-  gear: () => `<path fill-rule="evenodd" d="${gearPath(60, 58, 44, 35, 12)} ${circ(60, 58, 12)}"/><circle cx="60" cy="58" r="21" fill="none" stroke="#9e1712" stroke-width="3" opacity=".55"/>`,
-  bridge: () => `<path d="M14 72H106M25.5 46H94.5M14 72 25.5 46 37 72 48.5 46 60 72 71.5 46 83 72 94.5 46 106 72" fill="none" stroke="var(--red)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><rect x="8" y="72" width="14" height="30" rx="2"/><rect x="98" y="72" width="14" height="30" rx="2"/>`,
-  rocket: () => `<path fill-rule="evenodd" d="M60 10C73 22 78 38 78 56V84L92 102H28L42 84V56C42 38 47 22 60 10Z ${circ(60, 50, 7)}"/>`,
-  hand: () => `<rect x="38" y="58" width="46" height="44" rx="11"/><rect x="38" y="28" width="9.5" height="38" rx="4.75"/><rect x="50" y="18" width="9.5" height="48" rx="4.75"/><rect x="62" y="21" width="9.5" height="45" rx="4.75"/><rect x="74" y="32" width="9.5" height="34" rx="4.75"/><rect x="21" y="60" width="10" height="32" rx="5" transform="rotate(-38 26 76)"/><path d="M38 44h9.5M50 34h9.5M62 37h9.5M74 46h9.5M50 50h9.5M62 52h9.5" stroke="var(--tint)" stroke-width="2.5"/>`,
-  arch: () => {
-    let d = 'M10 64H110V102H10Z';
-    [15.6, 39.2, 62.8, 86.4].forEach(x => { d += `M${x} 102V86A9 9 0 0 1 ${(x + 18).toFixed(1)} 86V102Z`; });
-    d += 'M10 38H110V64H10Z';
-    for (let i = 0; i < 6; i++) { const x = 14.86 + i * 15.857; d += `M${x.toFixed(2)} 64V53A5.5 5.5 0 0 1 ${(x + 11).toFixed(2)} 53V64Z`; }
-    d += 'M10 26H110V38H10Z';
-    for (let i = 0; i < 10; i++) { const x = 13 + i * 10; d += `M${x} 38V33A3 3 0 0 1 ${x + 6} 33V38Z`; }
-    return `<path fill-rule="evenodd" d="${d}"/>`;
-  },
-  poly: () => `<path d="M60 14 100 37V83L60 106 20 83V37Z"/><path d="M60 40 80 74H40ZM60 40 20 37M60 40V14M60 40 100 37M40 74 20 37M40 74 20 83M40 74 60 106M80 74 100 37M80 74 100 83M80 74 60 106" fill="none" stroke="var(--tint)" stroke-width="2.5" stroke-linejoin="round"/>`,
-  cell: () => `<rect x="14" y="20" width="92" height="82" rx="20"/><rect x="22" y="28" width="76" height="66" rx="14" fill="#fff" opacity=".2"/><circle cx="74" cy="52" r="14" fill="#1b2a6b"/><rect x="26" y="58" width="34" height="28" rx="12" fill="#fff" opacity=".5"/><ellipse cx="82" cy="82" rx="9" ry="5" fill="#9e1712"/><ellipse cx="44" cy="40" rx="9" ry="5" fill="#9e1712" transform="rotate(-20 44 40)"/>`,
-  lamp: () => `<path d="M44 102C30 82 32 54 46 26H74C88 54 90 82 76 102Z"/><path d="M47 30 70 100M57 27 82 88M38 50 58 102M65 27 86 70" stroke="#fff" stroke-width="2" opacity=".35" fill="none"/><rect x="52" y="14" width="16" height="12" rx="3" fill="#1b2a6b"/>`,
-  box: () => `<path d="M60 22 98 42 60 62 22 42Z" fill="#ff7a6e"/><path d="M22 42 60 62V102L22 82Z"/><path d="M60 62 98 42V82L60 102Z" fill="#a8201a"/><circle cx="34" cy="62" r="4" fill="#1b2a6b"/><circle cx="46" cy="68" r="4" fill="#1b2a6b"/><path d="M70 80 88 70" stroke="#1b2a6b" stroke-width="5" stroke-linecap="round"/>`,
-  turbine: () => `<rect x="57" y="44" width="6" height="58"/><rect x="42" y="98" width="36" height="6" rx="2"/>${[0, 120, 240].map(a => `<path transform="rotate(${a} 60 44)" d="M60 44C54 30 54 16 60 6C66 16 66 30 60 44Z"/>`).join('')}<circle cx="60" cy="44" r="6" fill="#1b2a6b"/>`,
-  grip: () => `<g transform="rotate(-20 42 80)"><rect x="14" y="66" width="56" height="28" rx="14"/><rect x="68" y="77" width="30" height="6" rx="3"/><ellipse cx="104" cy="80" rx="11" ry="8"/><path d="M26 68v24M36 67v26M46 67v26M56 68v24" stroke="#9e1712" stroke-width="2.5" opacity=".7"/></g>`,
-  bolt: () => `<path d="M32 16H88L95 29 88 42H32L25 29Z"/><rect x="46" y="42" width="28" height="60" rx="3"/><path d="M46 54 74 48M46 62 74 56M46 70 74 64M46 78 74 72M46 86 74 80M46 94 74 88" stroke="#9e1712" stroke-width="2.5"/>`,
-  terrain: () => `<path d="M8 102 26 72 38 80 56 36 70 56 82 46 112 102Z"/><path d="M50 48 56 36 63 46 58 45 54 51Z" fill="#fff" opacity=".85"/><path d="M30 102C44 92 50 86 62 84S84 76 98 64" fill="none" stroke="#1b2a6b" stroke-width="4" stroke-linecap="round"/>`,
-  ring: () => {
-    const dots = [0, 1, 2, 3, 4, 5, 6].map(i => { const a = Math.PI * (1.08 + i * 0.84 / 6); return `<circle cx="${(60 + 37 * Math.cos(a)).toFixed(1)}" cy="${(68 + 25 * Math.sin(a)).toFixed(1)}" r="4" fill="#9e1712"/>`; }).join('');
-    return `<path fill-rule="evenodd" d="M60 36C86 36 104 50 104 68S86 100 60 100 16 86 16 68 34 36 60 36ZM60 48C42 48 30 56 30 66S42 86 60 86 90 78 90 66 78 48 60 48Z"/>${dots}`;
-  }
-};
-const thumb = s => { const a = ART[s] ? ART[s]() : ''; return `<svg viewBox="0 0 120 120" aria-hidden="true"><ellipse class="sh" cx="60" cy="107" rx="42" ry="5"/><g class="pf">${a}</g><g fill="url(#lay)">${a}</g></svg>`; };
-
-const layers = (cx, base, ws, h = 3.4) => ws.map((w, i) => `<rect x="${cx - w}" y="${(base - (i + 1) * h).toFixed(1)}" width="${2 * w}" height="${h - 0.8}" rx="1.3" fill="url(#lg)"/>`).join('');
-const sh = (cx, rx) => `<ellipse class="sh" cx="${cx}" cy="110" rx="${rx}" ry="5"/>`;
-const PART = {
-  printer: () => `${sh(80, 48)}<rect x="38" y="12" width="84" height="94" rx="9" fill="#1b2a6b"/><rect x="46" y="22" width="68" height="60" rx="5" fill="#dfe5fb"/><rect x="46" y="28" width="68" height="5" fill="#c3cbef"/><rect x="73" y="26" width="14" height="14" rx="2" fill="#141832"/><path d="M77.5 40h5l-1.2 4h-2.6z" fill="#f2b33d"/>${layers(80, 78, [16, 15, 14, 12, 10, 8, 6])}<rect x="50" y="78" width="60" height="4" fill="#9aa5cc"/><rect x="46" y="88" width="26" height="10" rx="2" fill="#3a4c9e"/><circle cx="104" cy="93" r="4" fill="#e3322b"/>`,
-  printerPro: () => `${sh(80, 64)}<rect x="20" y="8" width="120" height="98" rx="10" fill="#1b2a6b"/><rect x="28" y="18" width="104" height="64" rx="5" fill="#dfe5fb"/><rect x="28" y="24" width="104" height="5" fill="#c3cbef"/><rect x="62" y="22" width="26" height="14" rx="2" fill="#141832"/><path d="M66 36h5l-1.2 4h-2.6zM79 36h5l-1.2 4h-2.6z" fill="#f2b33d"/>${layers(56, 78, [14, 13, 12, 11, 10, 9, 8])}${layers(104, 78, [12, 12, 12, 12, 12, 12])}<rect x="32" y="78" width="96" height="4" fill="#9aa5cc"/><rect x="28" y="88" width="34" height="10" rx="2" fill="#3a4c9e"/><circle cx="124" cy="93" r="4" fill="#e3322b"/><circle cx="112" cy="93" r="4" fill="#4fc17a"/>`,
-  spool: c => `${sh(80, 44)}<circle cx="80" cy="58" r="47" fill="#cfd6ee"/><circle cx="80" cy="58" r="41" fill="${c}"/>${[35, 29, 23].map(r => `<circle cx="80" cy="58" r="${r}" fill="none" stroke="#000" stroke-opacity=".13" stroke-width="1.3"/>`).join('')}<circle cx="80" cy="58" r="15" fill="#fff" stroke="#cfd6ee" stroke-width="3"/><circle cx="80" cy="58" r="6" fill="#1b2a6b"/>`,
-  spools: () => `${sh(80, 64)}${[[44, '#2a3f9f'], [116, '#2f9e5b'], [80, '#e3322b']].map(([x, c]) => `<circle cx="${x}" cy="66" r="34" fill="#cfd6ee" stroke="#fff" stroke-width="2"/><circle cx="${x}" cy="66" r="29" fill="${c}"/><circle cx="${x}" cy="66" r="11" fill="#fff"/><circle cx="${x}" cy="66" r="4" fill="#1b2a6b"/>`).join('')}`,
-  pack: () => `${sh(80, 50)}<path d="M80 14 128 38 80 62 32 38Z" fill="#3448a8"/><path d="M32 38 80 62V108L32 84Z" fill="#1b2a6b"/><path d="M80 62 128 38V84L80 108Z" fill="#14205a"/><path d="M32 56 80 80V90L32 66Z" fill="#e3322b"/><path d="M80 80 128 56V66L80 90Z" fill="#c4221c"/><path d="M56 26 104 50" stroke="#fff" stroke-opacity=".3" stroke-width="3"/>`,
-  packBig: () => `<g transform="translate(-18 6) scale(.86)">${PART.pack()}</g><g transform="translate(62 30) scale(.62)">${PART.printer()}</g>`,
-  kit: () => `<g transform="translate(-14 6) scale(.9)">${PART.pack()}</g><g transform="translate(66 -2) scale(.72)"><g class="pf">${ART.grip()}</g></g>`,
-  plate: () => `${sh(84, 56)}<path d="M26 74 104 62 136 86 58 98Z" fill="#9aa5cc"/><path d="M22 60 100 48 132 72 54 84Z" fill="#dfe4f4" stroke="#b9c2e2"/><path d="M42 57 74 81M62 54 94 78M82 51 114 75M37 70 115 58M48 78 126 66" stroke="#b9c2e2" stroke-width="1.2"/>${layers(78, 70, [10, 9, 8, 7, 6], 3)}`,
-  nozzle: () => `${sh(80, 30)}<path d="M62 18h36l8 14-8 14H62l-8-14z" fill="#f2b33d"/><path d="M62 18h36l4 7H58z" fill="#f8cf72"/><rect x="68" y="46" width="24" height="22" fill="#d99a24"/><path d="M68 50h24M68 56h24M68 62h24" stroke="#b37a12" stroke-width="2"/><path d="M68 68h24l-8 22h-8z" fill="#f2b33d"/><circle cx="80" cy="92" r="2.4" fill="#141832"/>`,
-  tools: () => `${sh(80, 56)}<g transform="rotate(-22 80 60)"><rect x="18" y="52" width="58" height="16" rx="8" fill="#1b2a6b"/><path d="M76 54h40l16 6-16 6H76z" fill="#c9cfe3"/></g><g transform="rotate(18 90 76)"><path d="M60 72h46l8 6-8 6H60z" fill="#9aa5cc"/><rect x="34" y="72" width="28" height="12" rx="6" fill="#e3322b"/></g>`,
-  svcSub: () => `<circle cx="80" cy="60" r="46" fill="var(--tint)"/><svg x="50" y="30" width="60" height="60" viewBox="0 0 24 24" class="i" style="color:var(--red-t)"><use href="#i-book"/></svg>`,
-  svcInstall: () => `<circle cx="80" cy="60" r="46" fill="var(--tint)"/><svg x="50" y="30" width="60" height="60" viewBox="0 0 24 24" class="i" style="color:var(--red-t)"><use href="#i-tool"/></svg>`,
-  svcTrain: () => `<circle cx="80" cy="60" r="46" fill="var(--tint)"/><svg x="50" y="30" width="60" height="60" viewBox="0 0 24 24" class="i" style="color:var(--red-t)"><use href="#i-badge"/></svg>`,
-  svcMaint: () => `<circle cx="80" cy="60" r="46" fill="var(--tint)"/><svg x="50" y="30" width="60" height="60" viewBox="0 0 24 24" class="i" style="color:var(--red-t)"><use href="#i-clock"/></svg>`
-};
-const pArt = (p, c) => { const hex = (D.colors.find(x => x.id === c) || D.colors[0]).hex; return `<svg viewBox="0 0 160 120" aria-hidden="true">${PART[p.art] ? PART[p.art](hex) : ''}</svg>`; };
+/* ---------- illustrations (dessinées dans art.js) ---------- */
+const thumb = s => FR_ART.thumb(s);
+const pArt = (p, c) => FR_ART.prod(p.art, (D.colors.find(x => x.id === c) || D.colors[0]).hex);
+const medal = () => FR_ART.medal();
 const THREAD = '<path d="M17 22h27a5 5 0 0 1 0 10H21a5 5 0 0 0 0 10h27" fill="none" stroke="#ff3b30" stroke-width="5.5" stroke-linecap="round"/><circle cx="48" cy="42" r="3" fill="#fff"/>';
-const medal = () => `<path d="M92 168 68 266 98 250 116 276 134 184Z" fill="#fff"/><path d="M168 168 192 266 162 250 144 276 126 184Z" fill="#dfe4f6"/><polygon points="${hexPts(136, 118, 100)}" fill="#000" opacity=".18"/><polygon points="${hexPts(130, 110, 100)}" fill="#fff"/><polygon points="${hexPts(130, 110, 86)}" fill="#1b2a6b"/><polygon points="${hexPts(130, 110, 86)}" fill="url(#lay)"/><g transform="translate(27.6 7.6) scale(3.2)">${THREAD}</g>`;
 
 /* ---------- cartes projet ---------- */
 const card = p => {
