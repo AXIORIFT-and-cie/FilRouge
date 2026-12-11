@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FilRouge Éducation</title>
+<meta name="claude:search" content="Site vitrine d'une plateforme française d'impression 3D pour l'école : projets de cours, certification des enseignants, boutique, réseau régional et défi pour les élèves, en français et en anglais. Bleu profond, blanc et rouge filament, avec une imprimante animée qui imprime une fusée couche par couche et des cartes qui s'impriment au défilement. Ressemble au site d'une edtech ou d'un fabricant d'imprimantes 3D éducatives.">
+<meta name="description" content="FilRouge : projets d'impression 3D clés en main, certification des enseignants, matériel et accompagnement pour les établissements français. En français et en anglais.">
+<meta name="theme-color" content="#1b2a6b">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4 56.2 18v28L32 60 7.8 46V18Z' fill='%231b2a6b' stroke='%231b2a6b' stroke-width='6' stroke-linejoin='round'/%3E%3Cpath d='M17 22h27a5 5 0 0 1 0 10H21a5 5 0 0 0 0 10h27' fill='none' stroke='%23ff3b30' stroke-width='5.5' stroke-linecap='round'/%3E%3Ccircle cx='48' cy='42' r='3' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE   occasion: a confident French edtech brand, warm, practical, never childish
+   IDEA    a 3D printer's build plate: one red filament thread runs through the site, objects grow layer by layer
+   PICTURE hero scene: a print head lays a rocket layer by layer among finished prints, fed by a red spool
+   COLOUR  deep bleu #1b2a6b fields, white ground, filament red #e3322b accent: a tricolore without the flag
+   TYPE    Archivo expanded 800 for titles, Archivo for text
+   LAYOUT  title across the top, text and actions on its right, scene full width beneath; phone: title, scene, text */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0e1c);--ink:light-dark(#141832,#eceff9);--mute:light-dark(#4f5574,#a9afcb);--line:light-dark(#e1e4ee,#252b4a);--card:light-dark(#fff,#121732);--soft:light-dark(#f3f5fb,#0f132a);--tint:light-dark(#e6eafa,#1c2452);--link:light-dark(#2a3f9f,#a3b3ff);--blue:#1b2a6b;--red:#e3322b;--red-d:#c4221c;--red-t:light-dark(#c8231d,#ff7369);--ok:light-dark(#157a46,#62d394);--r:16px;--gut:max(16px,5vw,calc(50vw - 620px))}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+html[lang=fr] body [lang=en],html[lang=en] body [lang=fr]{display:none!important}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+img,svg{max-width:100%}
+a{color:var(--link);text-underline-offset:3px}
+h1,h2,h3{font-stretch:112%;font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .45em}
+h1{font-size:clamp(36px,5.2vw,62px)}
+h2{font-size:clamp(28px,3.4vw,44px)}
+h3{font-size:20px;line-height:1.2;letter-spacing:-.01em}
+p{margin:0 0 1em}
+ul,ol{padding-left:1.2em}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.top :focus-visible,.blue :focus-visible,.redband :focus-visible,.foot :focus-visible{outline-color:#fff}
+.band{padding:clamp(44px,6vw,92px) var(--gut)}
+.soft{background:var(--soft)}
+.blue{background:var(--blue);color:#fff}
+.blue .lead,.blue p{color:#dfe4fb}
+.redband{background:var(--red-d);color:#fff}
+.lead{font-size:clamp(17px,1.5vw,20px);color:var(--mute);max-width:62ch}
+.muted{color:var(--mute)}
+.fine{font-size:14px;color:var(--mute)}
+.hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:30px}
+.hd h2{margin:0}
+.hd p{margin:6px 0 0}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--red);background:var(--red);color:#fff;font:700 16px/1.1 Archivo,sans-serif;font-stretch:106%;cursor:pointer;text-decoration:none;transition:background .15s,border-color .15s,transform .15s;white-space:nowrap}
+.btn:hover{background:var(--red-d);border-color:var(--red-d)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn.lite{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.btn.lite:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.btn.white{background:#fff;border-color:#fff;color:var(--red-d)}
+.btn.sm{min-height:44px;padding:0 16px;font-size:15px}
+.btn.wide{width:100%}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.link{background:none;border:0;padding:0;color:var(--link);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+/* header */
+.top{position:sticky;top:0;z-index:50;background:var(--blue);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.bar{display:flex;align-items:center;gap:18px;padding:10px var(--gut);min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-stretch:120%;font-size:25px;letter-spacing:-.035em;flex:none}
+.brand svg{width:40px;height:40px}
+.wm b{color:#ff6259;font-weight:800}
+.nav{display:flex;gap:2px;margin-left:auto}
+.nav a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:999px;font-weight:600;font-size:15.5px;white-space:nowrap}
+.nav a:hover{background:rgba(255,255,255,.1)}
+.nav a.on{background:#fff;color:var(--blue)}
+.tools{display:flex;align-items:center;gap:8px;flex:none}
+.lang{display:flex;border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:3px}
+.lang button{background:none;border:0;color:#fff;font:700 13px Archivo,sans-serif;padding:0 11px;height:34px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:var(--blue)}
+.ico{position:relative;width:44px;height:44px;border-radius:999px;border:0;background:rgba(255,255,255,.1);color:#fff;display:grid;place-items:center;cursor:pointer;font:800 15px Archivo,sans-serif;text-decoration:none}
+.ico:hover{background:rgba(255,255,255,.2)}
+.ico .i{width:22px;height:22px}
+.badge{position:absolute;top:0;right:-2px;min-width:20px;height:20px;border-radius:10px;background:var(--red);color:#fff;font:700 12px/20px Archivo,sans-serif;text-align:center;padding:0 5px}
+.badge:empty,.badge[data-n="0"]{display:none}
+.burger{display:none}
+@media(max-width:1260px){.nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--blue);flex-direction:column;padding:8px var(--gut) 22px;border-top:1px solid rgba(255,255,255,.12)}.nav.open{display:flex}.nav a{font-size:18px;padding:13px 14px}.burger{display:grid}.tools{margin-left:auto}}
+@media(max-width:480px){.lang{border:0;padding:0}.lang button[aria-pressed=true]{display:none}.lang button{height:42px;min-width:42px;border:1.5px solid rgba(255,255,255,.35)}.bar{gap:8px}.tools{gap:6px}.ico{width:42px;height:42px}}
+@media(max-width:400px){.brand{font-size:21px;gap:7px}.brand svg{width:32px;height:32px}}
+/* hero */
+.hero{background:var(--blue);color:#fff;padding:clamp(30px,4.5vw,64px) var(--gut) 0;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-areas:"t s" "p p";column-gap:clamp(24px,5vw,72px);align-items:end}
+.hero-t{grid-area:t}
+.hero-t h1{margin:0}
+.hero-s{grid-area:s}
+.hero-s p{color:#dfe4fb;font-size:18px}
+.scene{grid-area:p;margin:clamp(20px,3vw,36px) calc(-1 * var(--gut)) 0;height:clamp(240px,31vw,420px)}
+.scene svg{display:block;width:100%;height:100%}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "p" "s"}.scene{margin-top:12px;height:clamp(220px,58vw,320px)}.hero-s{padding:24px 0 40px}}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;padding-top:40px;padding-bottom:40px;border-bottom:1px solid var(--line)}
+.fact{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;align-items:start}
+.fact .i{width:44px;height:44px;padding:10px;border-radius:12px;background:var(--tint);color:var(--red-t);grid-row:span 2;stroke-width:1.7}
+.fact b{font-size:17px;line-height:1.25}
+.fact span{font-size:15px;color:var(--mute);line-height:1.4}
+@media(max-width:980px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.facts{grid-template-columns:minmax(0,1fr);gap:20px}}
+/* route */
+.route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px;position:relative;margin:40px 0 0;padding:0;list-style:none}
+.route::before{content:"";position:absolute;left:30px;right:30px;top:28px;height:4px;background:var(--red);border-radius:2px}
+.stop{position:relative}
+.node{width:60px;height:60px;border-radius:50%;background:var(--bg);border:4px solid var(--red);display:grid;place-items:center;color:var(--red-t);margin-bottom:18px;position:relative;z-index:1}
+.node .i{width:26px;height:26px}
+.stop h3{margin-bottom:.3em}
+.stop p{color:var(--mute);font-size:16px;margin-bottom:.6em}
+.stop a{font-weight:700}
+@media(max-width:860px){.route{grid-template-columns:minmax(0,1fr);gap:26px}.route::before{left:28px;right:auto;top:30px;bottom:30px;width:4px;height:auto}.stop{display:grid;grid-template-columns:60px minmax(0,1fr);column-gap:18px}.node{grid-row:span 3;margin:0}}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,255px),1fr));gap:22px}
+#feat,#ideas{grid-template-columns:repeat(4,minmax(0,1fr))}
+td .link{white-space:nowrap}
+@media(max-width:900px){#feat,#ideas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){#feat,#ideas{grid-template-columns:minmax(0,1fr)}}
+.pc{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .2s,box-shadow .2s}
+.pc:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(20,24,60,.45)}
+.pc:focus-within{outline:3px solid var(--link);outline-offset:2px}
+.art{background:var(--tint);aspect-ratio:16/10;display:grid;place-items:center}
+.art svg{height:84%;width:auto}
+.sh{fill:light-dark(rgba(27,42,107,.16),rgba(0,0,0,.35))}
+.pf{fill:var(--red)}
+.pc-b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pc h3{margin:0;font-size:19px}
+.stretch{all:unset;cursor:pointer}
+.stretch::after{content:"";position:absolute;inset:0;z-index:1}
+.pc p{color:var(--mute);font-size:15px;line-height:1.45;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mute);margin-top:auto;padding-top:6px}
+.meta span{white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--tint);color:var(--ink);white-space:nowrap}
+.chip.free{background:var(--red);color:#fff}
+.chip.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.fav{position:absolute;top:10px;right:10px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--mute);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.14)}
+.fav.on{color:var(--red)}
+.fav.on .i{fill:currentColor}
+.empty{padding:40px 24px;border:2px dashed var(--line);border-radius:var(--r);text-align:center;color:var(--mute)}
+/* split + tables */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,2.5vw,28px)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ck{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.ck li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start}
+.ck .i{color:var(--red-t);margin-top:2px;stroke-width:2.4}
+.blue .ck .i,.redband .ck .i{color:#fff}
+.big{font-size:clamp(60px,9vw,112px);font-weight:800;font-stretch:120%;line-height:.95;letter-spacing:-.04em}
+/* forms */
+.form{display:grid;gap:16px}
+.f label,.lbl{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.inp{width:100%;height:50px;padding:0 14px;border-radius:12px;border:1.5px solid color-mix(in srgb,var(--ink) 22%,transparent);background:var(--card);color:var(--ink);font:16px Archivo,sans-serif}
+textarea.inp{height:auto;min-height:130px;padding:12px 14px;resize:vertical}
+select.inp{appearance:none;padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%237a809e' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.inp:focus{border-color:var(--link);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--link) 25%,transparent)}
+.r2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:560px){.r2{grid-template-columns:minmax(0,1fr)}}
+.tg{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;cursor:pointer;min-height:44px}
+.tg input{width:22px;height:22px;accent-color:var(--red)}
+.done{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;align-items:start;padding:22px;border-radius:var(--r);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.done .i{width:48px;height:48px;padding:11px;border-radius:50%;background:var(--ok);color:#fff;stroke-width:2.6}
+/* view heads */
+.vhead{background:var(--blue);color:#fff;padding:clamp(36px,5vw,72px) var(--gut) clamp(32px,4vw,56px)}
+.vhead .lead{color:#dfe4fb}
+.vhead h1{max-width:20ch}
+.crumb{display:flex;gap:8px;font-size:14px;margin-bottom:14px;color:#c4cbef}
+.crumb a{color:#fff}
+.vgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+@media(max-width:860px){.vgrid{grid-template-columns:minmax(0,1fr)}}
+.search{position:relative;max-width:640px;margin-top:22px}
+.search .i{position:absolute;left:16px;top:15px;color:#7a809e}
+.search .inp{padding-left:46px;height:52px;border-color:transparent}
+.filters{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin-bottom:22px}
+.filters .inp{width:auto;min-width:180px;height:46px}
+.count{font-weight:700;margin:0 0 18px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:30px}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:12px 14px;font:700 16px Archivo,sans-serif;color:var(--mute);cursor:pointer;min-height:48px}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--red)}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.pills button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:0 16px;min-height:44px;font:600 15px Archivo,sans-serif;cursor:pointer}
+.pills button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* certification */
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:40px}
+@media(max-width:900px){.levels{grid-template-columns:minmax(0,1fr)}}
+.lvl{border:1.5px solid var(--line);border-radius:18px;padding:22px;background:var(--card);display:flex;flex-direction:column;gap:10px;text-align:left;color:var(--ink);cursor:pointer;font:inherit}
+.lvl[aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 0 0 1.5px var(--red)}
+.lvl .tagn{font-weight:800;font-stretch:118%;font-size:15px;color:var(--red-t)}
+.lvl b{font-size:22px;font-stretch:110%;line-height:1.15}
+.lvl .meta{margin-top:auto}
+.mods{list-style:none;margin:0;padding:0}
+.mods li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.mods input{width:24px;height:24px;accent-color:var(--red);margin:0 10px}
+.mods .t{font-weight:600}
+.mods .m{white-space:nowrap;color:var(--mute);font-size:15px;font-variant-numeric:tabular-nums}
+.mods li.fin .t::after{content:"";}
+.pbar{height:10px;background:var(--tint);border-radius:5px;overflow:hidden;margin:8px 0 4px}
+.pbar i{display:block;height:100%;background:var(--red);border-radius:5px;transition:width .3s}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:0}
+.steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid rgba(255,255,255,.18)}
+.steps .k{width:40px;height:40px;border-radius:50%;background:#fff;color:var(--blue);font-weight:800;display:grid;place-items:center;font-stretch:115%}
+.steps b{display:block}
+.steps span{color:#dfe4fb;font-size:15px}
+/* timeline + webinars */
+.tl{list-style:none;padding:0;margin:0}
+.tl li{display:grid;grid-template-columns:minmax(8.5em,auto) 18px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line);align-items:start}
+.tl .d{font-weight:800;font-stretch:110%;white-space:nowrap}
+.tl .dot{width:18px;height:18px;border-radius:50%;border:3px solid var(--line);margin-top:3px;background:var(--bg)}
+.tl li.past .dot{background:var(--mute);border-color:var(--mute)}
+.tl li.now .dot{background:var(--red);border-color:var(--red);box-shadow:0 0 0 5px color-mix(in srgb,var(--red) 22%,transparent)}
+.tl li.now .d{color:var(--red-t)}
+.tl p{margin:2px 0 0;color:var(--mute);font-size:15px}
+@media(max-width:520px){.tl li{grid-template-columns:18px minmax(0,1fr);gap:4px 12px}.tl .d{grid-column:2}.tl .dot{grid-row:1/span 2;grid-column:1}.tl li>div:last-child{grid-column:2}}
+.wl{list-style:none;padding:0;margin:0}
+.wl li{display:grid;grid-template-columns:5.2em minmax(0,1fr) auto;gap:18px;align-items:center;padding:18px 0;border-top:1px solid var(--line)}
+.wl .dd{font-weight:800;font-stretch:118%;font-size:40px;line-height:.9;letter-spacing:-.03em}
+.wl .dd small{display:block;font-size:14px;letter-spacing:0;font-weight:700;color:var(--red-t);margin-top:6px;font-stretch:100%}
+.wl b{display:block;font-size:18px;line-height:1.25}
+@media(max-width:620px){.wl li{grid-template-columns:4.4em minmax(0,1fr)}.wl li .btn{grid-column:2;justify-self:start}}
+/* shop */
+.prod .art{background:var(--soft);aspect-ratio:4/3}
+.prod p{display:block;-webkit-line-clamp:unset}
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.filters .inp{flex:1 1 170px;max-width:280px}
+@media(max-width:600px){.filters .inp{max-width:none}}
+.prod .art svg{height:78%}
+.price{font-size:24px;font-weight:800;font-stretch:112%;white-space:nowrap}
+.price small{font-size:13px;color:var(--mute);font-weight:600;font-stretch:100%}
+.pfoot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:auto;padding-top:10px}
+.swatch{display:flex;gap:6px;flex-wrap:wrap}
+.swatch button{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
+.swatch button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);z-index:90;background:var(--bg);box-shadow:-24px 0 48px rgba(0,0,0,.25);transform:translateX(100%);visibility:hidden;transition:transform .25s,visibility .25s;display:flex;flex-direction:column}
+.drawer.open{transform:none;visibility:visible}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:26px;margin:0}
+.db{flex:1;overflow:auto;padding:8px 20px}
+.df{border-top:1px solid var(--line);padding:16px 20px 22px;display:grid;gap:6px}
+.df .tot{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+.df .tot.g{font-weight:800;font-size:20px;margin:4px 0 10px}
+.cl{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+.cl .art{aspect-ratio:1;border-radius:10px;background:var(--soft)}
+.cl b{display:block;font-size:15px;line-height:1.25}
+.cl .fine{display:block}
+#cats td b{white-space:nowrap}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;margin-top:6px}
+.qty button{width:36px;height:36px;border:0;background:none;color:var(--ink);font-size:18px;cursor:pointer;border-radius:50%}
+.qty span{min-width:24px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.scrim{position:fixed;inset:0;background:rgba(9,12,30,.55);z-index:80}
+.scrim[hidden]{display:none}
+/* map */
+.mapgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+@media(max-width:860px){.mapgrid{grid-template-columns:minmax(0,1fr)}}
+#hexmap{width:100%;max-width:520px;display:block;margin:0 auto}
+.hx{cursor:pointer;outline:none}
+.hx polygon{fill:var(--tint);transition:fill .15s}
+.hx text{fill:var(--ink);font:700 15px Archivo,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.hx:hover polygon,.hx:focus-visible polygon{fill:color-mix(in srgb,var(--red) 35%,var(--tint))}
+.hx.on polygon{fill:var(--red)}
+.hx.on text{fill:#fff}
+.hx .hq{fill:var(--blue)}
+.hx.on .hq{fill:#fff}
+.dline{fill:none;stroke:var(--line);stroke-width:2;stroke-dasharray:6 6}
+/* guide */
+.guide{display:grid;grid-template-columns:270px minmax(0,1fr);gap:40px;align-items:start}
+.toc{list-style:none;padding:0;margin:0;display:grid;gap:4px;position:sticky;top:92px}
+.toc button{width:100%;text-align:left;border:0;background:none;color:var(--ink);font:600 15.5px/1.3 Archivo,sans-serif;padding:11px 12px;border-radius:10px;cursor:pointer;display:flex;gap:10px;justify-content:space-between;align-items:center;min-height:44px}
+.toc button:hover{background:var(--soft)}
+.toc button[aria-current=true]{background:var(--tint);color:var(--ink)}
+.toc .i{width:16px;height:16px;color:var(--mute)}
+.chap{max-width:68ch}
+.chap h3{font-size:clamp(24px,2.6vw,32px)}
+@media(max-width:860px){.guide{grid-template-columns:minmax(0,1fr)}.toc{position:static;display:flex;overflow-x:auto;gap:6px;padding-bottom:6px}.toc li{flex:none}.toc button{white-space:nowrap;background:var(--soft)}}
+@media(max-width:600px){table.stack thead{display:none}table.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}table.stack td{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;border:0;padding:3px 0}table.stack td::before{content:attr(data-l);color:var(--mute);font-size:14px}}
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media(max-width:1060px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.plans{grid-template-columns:minmax(0,1fr)}}
+.plan{border:1.5px solid var(--line);border-radius:20px;padding:26px 22px;display:flex;flex-direction:column;gap:14px;background:var(--card);position:relative}
+.plan.hot{border-color:var(--red);box-shadow:inset 0 0 0 1.5px var(--red)}
+.plan .tagp{position:absolute;top:-13px;left:22px;background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px}
+.plan h3{margin:0;font-size:22px}
+.plan .price{font-size:38px;line-height:1}
+.plan .ck{font-size:15.5px;gap:9px}
+.plan .btn{margin-top:auto}
+.cmp td,.cmp th{text-align:center;font-size:15px}
+.cmp td:first-child,.cmp th:first-child{text-align:left}
+.cmp .i{color:var(--ok);stroke-width:2.6}
+.faq{border-top:1px solid var(--line)}
+.faq:last-child{border-bottom:1px solid var(--line)}
+.faq summary{padding:18px 40px 18px 0;font-weight:700;cursor:pointer;list-style:none;position:relative;font-size:17.5px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:28px;font-weight:400;color:var(--red-t)}
+.faq[open] summary::after{content:"\2212"}
+.faq p{color:var(--mute);margin:0 0 18px;max-width:72ch}
+.forum li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:16px 0;border-top:1px solid var(--line);align-items:center}
+.forum b{display:block;line-height:1.3}
+.forum .n{white-space:nowrap;color:var(--mute);font-size:14px}
+/* modal + toast */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(9,12,30,.62);display:grid;place-items:center;padding:16px;overflow:auto}
+.modal[hidden]{display:none}
+.mbox{position:relative;width:min(920px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:var(--bg);border-radius:22px;padding:clamp(20px,3.2vw,40px);box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+.mbox.sm{width:min(500px,100%)}
+.mx{position:sticky;top:0;float:right;margin:-6px -6px 0 12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);display:grid;place-items:center;cursor:pointer;z-index:2}
+.pm{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px}
+.pm .art{border-radius:var(--r);aspect-ratio:1}
+.pm .art svg{height:80%}
+.pm h2{font-size:clamp(26px,3vw,36px);margin:10px 0 10px}
+.dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 20px;padding:0}
+.dl div{background:var(--soft);border-radius:12px;padding:10px 14px}
+.dl dt{font-size:13px;color:var(--mute)}
+.dl dd{margin:0;font-weight:700}
+.pmb{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;border-top:1px solid var(--line);padding-top:24px}
+.pmb h3{font-size:18px}
+.pmb ol,.pmb ul{margin:0;padding-left:1.2em;display:grid;gap:6px;font-size:15.5px}
+.res{list-style:none!important;padding:0!important}
+.res li{display:flex;gap:10px;align-items:center}
+.res .i{color:var(--mute)}
+@media(max-width:760px){.pm{grid-template-columns:minmax(0,1fr)}.pm .art{aspect-ratio:16/9}.pmb{grid-template-columns:minmax(0,1fr)}}
+.voc td{font-size:15px;padding:8px 6px}
+.voc td:first-child{font-weight:600}
+#toast{position:fixed;left:50%;bottom:22px;z-index:120;transform:translate(-50%,160%);background:var(--ink);color:var(--bg);padding:14px 20px;border-radius:14px;font-weight:600;font-size:15px;transition:transform .25s;max-width:calc(100% - 32px);display:flex;gap:10px;align-items:center}
+#toast.show{transform:translate(-50%,0)}
+/* footer */
+.foot{background:#0d1230;color:#d4d9f0;padding:56px var(--gut) 30px}
+.foot a{color:#fff;text-decoration:none}
+.foot a:hover{text-decoration:underline}
+.fgrid{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:32px}
+.fgrid h4{margin:0 0 12px;font-size:15px;color:#fff}
+.fgrid ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:15px}
+.fbase{margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between;font-size:14px;color:#aeb5d6}
+.foot .inp{background:#161c45;border-color:#2f3870;color:#fff}
+@media(max-width:1000px){.fgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.fgrid>div:first-child{grid-column:1/-1}}
+@media(max-width:560px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* mouvement : le fil rouge se déroule, les objets s'impriment couche par couche (fx.js ajoute .fx sur <html>) */
+@keyframes rise{from{opacity:0;translate:0 .55em}}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{40%{scale:1.45}}
+@keyframes wig{25%{rotate:-14deg}50%{rotate:10deg}75%{rotate:-5deg}}
+@keyframes thr{from{stroke-dashoffset:1.05}}
+@keyframes thr2{from{stroke-dashoffset:1.05}}
+@keyframes ring{from{scale:1;opacity:.75}to{scale:1.7;opacity:0}}
+@keyframes sway{0%,100%{rotate:-2.5deg;translate:0 0}50%{rotate:2.5deg;translate:0 -9px}}
+@keyframes beat{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--red) 50%,transparent)}70%,100%{box-shadow:0 0 0 13px color-mix(in srgb,var(--red) 0%,transparent)}}
+@keyframes hexin{from{scale:0;opacity:0}}
+@keyframes pin{from{opacity:0;translate:0 26px;scale:.97}}
+@keyframes drop{from{opacity:0;translate:0 -10px}}
+.top{transition:box-shadow .3s}
+.top.scr{box-shadow:0 1px 0 rgba(255,255,255,.08),0 10px 30px -14px rgba(5,8,30,.75)}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#ff3b30;transform-origin:0 50%;transform:scaleX(var(--sp,0));pointer-events:none}
+.brand .thr{stroke-dasharray:1 2}
+.brand .tip{transform-box:fill-box;transform-origin:center}
+.fx .brand .thr{animation:thr 1.1s .25s cubic-bezier(.6,0,.3,1) both}
+.fx .brand:hover .thr{animation:thr2 .8s cubic-bezier(.6,0,.3,1) both}
+.fx .brand .tip{animation:hexin .45s 1.25s cubic-bezier(.3,1.7,.5,1) both}
+.nav a{position:relative}
+.nav a::after{content:"";position:absolute;left:14px;right:14px;bottom:6px;height:2px;border-radius:2px;background:#ff6259;scale:0 1;transition:scale .3s cubic-bezier(.6,0,.2,1)}
+.nav a:hover::after{scale:1 1}
+.nav a.on::after{display:none}
+.nav.open{animation:drop .3s cubic-bezier(.2,.7,.2,1)}
+.ico.bump .i{animation:wig .5s}
+.ico.bump .badge{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+.btn{position:relative;overflow:hidden;isolation:isolate;transition:background .15s,border-color .15s,transform .15s,translate .25s cubic-bezier(.3,1.6,.5,1),box-shadow .25s}
+.btn:not([disabled]):hover{translate:0 -2px}
+.btn:not(.ghost):not(.lite):not(.white):not([disabled]):hover{box-shadow:0 12px 22px -12px rgba(227,50,43,.85)}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.38) 50%,transparent 65%);translate:-115% 0;pointer-events:none}
+.btn:is(.ghost,.white)::after{background:linear-gradient(105deg,transparent 35%,color-mix(in srgb,var(--red) 18%,transparent) 50%,transparent 65%)}
+.btn:not([disabled]):hover::after{translate:115% 0;transition:translate .75s ease}
+.pills button,.tabs button{transition:background .2s,color .2s,border-color .2s}
+.hero h1 .w{display:inline-block}
+.fx .hero h1 .w{animation:rise .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*70ms + .1s)}
+.fx .hero-s>*{animation:rise .8s cubic-bezier(.2,.7,.2,1) .45s both}
+.fx .hero-s>.row{animation-delay:.6s}
+.fx .vhead .vi{animation:rise .75s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*80ms + 50ms)}
+.fx .rv{opacity:0;translate:0 28px;transition:opacity .7s cubic-bezier(.2,.7,.2,1) var(--d,0s),translate .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .25s ease,box-shadow .25s,border-color .15s,background .15s}
+.fx .rv.in{opacity:1;translate:none}
+.fx .rv.ni,.fx .rv.ni *{transition:none!important}
+.fx .rv.in :is(.tl>li,.voc tbody tr,.ck>li,.steps>li){animation:rise .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d,0s) + .25s + var(--i,0)*70ms)}
+.fx .fact.rv .i{scale:.4;rotate:-25deg;transition:scale .6s cubic-bezier(.3,1.7,.5,1) calc(var(--d,0s) + .15s),rotate .6s cubic-bezier(.3,1.7,.5,1) calc(var(--d,0s) + .15s)}
+.fx .fact.rv.in .i{scale:1;rotate:0deg}
+.pc{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));transition:transform .25s ease,box-shadow .25s}
+.pc:hover{--ty:-5px;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px))}
+.pc .art svg{transition:scale .45s cubic-bezier(.3,1.6,.5,1),rotate .45s cubic-bezier(.3,1.6,.5,1)}
+.pc:hover .art svg{scale:1.07;rotate:-3deg}
+.fx .pc.rv .art svg{clip-path:inset(100% 0 0 0)}
+.fx .pc.rv.in .art svg{clip-path:inset(0 0 0 0);transition:clip-path 1.4s steps(18,end) calc(var(--d,0s) + .25s),scale .45s cubic-bezier(.3,1.6,.5,1),rotate .45s cubic-bezier(.3,1.6,.5,1)}
+@media(hover:hover){.pc::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.3),transparent 55%);opacity:0;transition:opacity .25s}.pc:hover::before{opacity:1}}
+.fav.pop .i,.btn.pop .i{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+.lvl:hover,.plan:hover{transform:translateY(-4px)}
+.plan:hover{box-shadow:0 18px 34px -22px rgba(20,24,60,.5)}
+.plan.hot:hover{box-shadow:inset 0 0 0 1.5px var(--red),0 18px 34px -22px rgba(227,50,43,.6)}
+.fx .plan.rv.in .tagp{animation:pop .6s cubic-bezier(.3,1.6,.5,1) calc(var(--d,0s) + .5s) both}
+.fx .route::before{transform-origin:0 50%;scale:0 1;transition:scale 1.6s cubic-bezier(.6,0,.2,1) .15s}
+.fx .route.in::before{scale:1 1}
+.fx .route .node{scale:.3;opacity:0;transition:scale .55s cubic-bezier(.3,1.7,.5,1) var(--nd,0s),opacity .25s var(--nd,0s)}
+.fx .route .stop>:not(.node){opacity:0;translate:0 14px;transition:opacity .6s calc(var(--nd,0s) + .12s),translate .6s cubic-bezier(.2,.7,.2,1) calc(var(--nd,0s) + .12s)}
+.fx .route.in .node,.fx .route.in .stop>*{scale:1;opacity:1;translate:none}
+.fx .route.in .node::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:3px solid var(--red);animation:ring 1s var(--nd,0s) ease-out both;pointer-events:none}
+.route .stop:nth-child(1){--nd:.15s}
+.route .stop:nth-child(2){--nd:.6s}
+.route .stop:nth-child(3){--nd:1.05s}
+.route .stop:nth-child(4){--nd:1.5s}
+.node .i{transition:rotate .45s cubic-bezier(.3,1.6,.5,1),scale .45s cubic-bezier(.3,1.6,.5,1)}
+.stop:hover .node .i{rotate:-14deg;scale:1.15}
+@media(max-width:860px){.fx .route::before{transform-origin:50% 0;scale:1 0}.fx .route.in::before{scale:1 1}}
+.medal{animation:sway 6s ease-in-out infinite}
+.tl li.now .dot{animation:beat 2s ease-out infinite}
+.hx{transform-box:fill-box;transform-origin:center}
+.hx polygon{transform-box:fill-box;transform-origin:center;transition:fill .15s,scale .25s cubic-bezier(.3,1.6,.5,1)}
+.hx:hover polygon,.hx:focus-visible polygon{scale:1.07}
+.fx .hx.hin{animation:hexin .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--k,0)*40ms + .2s)}
+.faq[open] p{animation:rise .4s cubic-bezier(.2,.7,.2,1)}
+.modal:not([hidden]){animation:fade .25s both}
+.modal:not([hidden]) .mbox{animation:pin .4s cubic-bezier(.2,.8,.2,1) both}
+.fx main.sw{animation:fade .45s}
+@keyframes fall{to{translate:var(--dx,0) 110vh;rotate:var(--r,360deg)}}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:130;overflow:hidden}
+.confetti i{position:absolute;top:-24px;width:var(--s,10px);height:calc(var(--s,10px)*.6);border-radius:2px;animation:fall 2s cubic-bezier(.3,.6,.5,1) both}
+.confetti i.h{height:var(--s,10px);border-radius:0;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.order{display:grid;gap:6px;margin:16px 0 20px;padding:0;list-style:none}
+.order li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:8px 0}
+.order li b{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="lay" width="8" height="5" patternUnits="userSpaceOnUse"><rect width="8" height="1.3" fill="#fff" opacity=".22"/></pattern>
+    <linearGradient id="lg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#ff8277"/><stop offset=".32" stop-color="#ef3b31"/><stop offset=".78" stop-color="#c21f19"/><stop offset="1" stop-color="#8c140f"/></linearGradient>
+    <symbol id="mark" viewBox="0 0 64 64"><path d="M32 4 56.2 18v28L32 60 7.8 46V18Z" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><path d="M32 8.5 52.4 20.3v23.4L32 55.5 11.6 43.7V20.3Z" fill="#1b2a6b"/><path d="M17 22h27a5 5 0 0 1 0 10H21a5 5 0 0 0 0 10h27" fill="none" stroke="#ff3b30" stroke-width="5.5" stroke-linecap="round"/><circle cx="48" cy="42" r="3" fill="#fff"/></symbol>
+    <symbol id="i-printer" viewBox="0 0 24 24"><path d="M4 3h16v18H4zM4 8h16M10.5 8v3.5L12 13l1.5-1.5V8M7 18h10M10 18v-2.5h4V18"/></symbol>
+    <symbol id="i-badge" viewBox="0 0 24 24"><path d="M12 2.5 20.5 7.3v9.4L12 21.5l-8.5-4.8V7.3zM8.5 12l2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5c2.5-1.5 5.5-1.5 8 0 2.5-1.5 5.5-1.5 8 0V19c-2.5-1.5-5.5-1.5-8 0-2.5-1.5-5.5-1.5-8 0zM12 5.5V19"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 20.5h6M10 17h4v3.5h-4z"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.5l2.2 11h10.6l2-8H6.4"/><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5c1-4 4-5.5 7.5-5.5s6.5 1.5 7.5 5.5"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><path d="M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5 20 20"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7.5V12l3 2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11zM12 12.3a2.3 2.3 0 1 0 0-4.6 2.3 2.3 0 0 0 0 4.6z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19.5 7"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17l3 3 5.2-5.2a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.5-.5-.5-2.5z"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+    <symbol id="i-euro" viewBox="0 0 24 24"><path d="M17.5 6.5A6.5 6.5 0 0 0 7 12a6.5 6.5 0 0 0 10.5 5.5M4.5 10.5h9M4.5 13.5h8"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><path d="M8 8h12v12H8zM16 8V4H4v12h4"/></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="#accueil" aria-label="FilRouge"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 56.2 18v28L32 60 7.8 46V18Z" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><path d="M32 8.5 52.4 20.3v23.4L32 55.5 11.6 43.7V20.3Z" fill="#1b2a6b"/><path class="thr" pathLength="1" d="M17 22h27a5 5 0 0 1 0 10H21a5 5 0 0 0 0 10h27" fill="none" stroke="#ff3b30" stroke-width="5.5" stroke-linecap="round"/><circle class="tip" cx="48" cy="42" r="3" fill="#fff"/></svg><span class="wm">fil<b>rouge</b></span></a>
+    <nav class="nav" id="nav">
+      <a href="#projets"><span lang="fr">Projets</span><span lang="en">Projects</span></a>
+      <a href="#certification">Certification</a>
+      <a href="#defi"><span lang="fr">Défi</span><span lang="en">Challenge</span></a>
+      <a href="#boutique"><span lang="fr">Boutique</span><span lang="en">Shop</span></a>
+      <a href="#reseau"><span lang="fr">Réseau</span><span lang="en">Network</span></a>
+      <a href="#ressources"><span lang="fr">Ressources</span><span lang="en">Resources</span></a>
+      <a href="#tarifs"><span lang="fr">Tarifs</span><span lang="en">Pricing</span></a>
+    </nav>
+    <div class="tools">
+      <div class="lang" role="group" aria-label="Langue / Language"><button type="button" data-l="fr" aria-pressed="true">FR</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+      <button type="button" class="ico" id="cartBtn" data-act="cart" data-al-fr="Panier" data-al-en="Basket"><svg class="i" aria-hidden="true"><use href="#i-cart"/></svg><span class="badge" id="cartN"></span></button>
+      <button type="button" class="ico burger" id="burger" aria-expanded="false" aria-controls="nav" data-al-fr="Menu" data-al-en="Menu"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ACCUEIL -->
+<section class="view" id="v-accueil" data-view="accueil">
+  <div class="hero">
+    <div class="hero-t">
+      <h1><span lang="fr">Enseigner l'impression 3D, couche après couche</span><span lang="en">Teaching 3D printing, layer by layer</span></h1>
+    </div>
+    <div class="hero-s">
+      <p lang="fr">Des projets clés en main alignés sur les programmes français, une certification pour les enseignants, du matériel installé près de chez vous. Chaque ressource existe en français et en anglais.</p>
+      <p lang="en">Ready-to-teach projects aligned with the French curriculum, a certification for teachers, and equipment installed near you. Every resource is available in French and in English.</p>
+      <div class="row">
+        <a class="btn" href="#projets"><span lang="fr">Explorer les projets</span><span lang="en">Browse projects</span></a>
+        <a class="btn lite" href="#boutique"><span lang="fr">Voir la boutique</span><span lang="en">Visit the shop</span></a>
+      </div>
+    </div>
+    <div class="scene"><svg id="scene" viewBox="0 0 1200 380" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Imprimante 3D en train d'imprimer une fusée couche par couche"></svg></div>
+  </div>
+
+  <div class="band facts" style="padding-top:40px;padding-bottom:40px">
+    <div class="fact"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg><b lang="fr">Aligné sur les programmes</b><b lang="en">Curriculum-aligned</b><span lang="fr">Collège, SNT, SI, STI2D et post-bac</span><span lang="en">From lower secondary to higher education</span></div>
+    <div class="fact"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg><b lang="fr">Bilingue français · anglais</b><b lang="en">Bilingual French · English</b><span lang="fr">Fiches, diaporamas et glossaire dans les deux langues</span><span lang="en">Sheets, slides and glossary in both languages</span></div>
+    <div class="fact"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg><b lang="fr">Un partenaire par région</b><b lang="en">A partner in every region</b><span lang="fr">Installation, formation et maintenance, outre-mer compris</span><span lang="en">Installation, training and servicing, overseas included</span></div>
+    <div class="fact"><svg class="i" aria-hidden="true"><use href="#i-euro"/></svg><b lang="fr">Achat en un clic</b><b lang="en">One-click buying</b><span lang="fr">Un panier, un bouton, et c'est commandé</span><span lang="en">A basket, one button, and it's ordered</span></div>
+  </div>
+
+  <div class="band">
+    <div class="hd"><div><h2><span lang="fr">Un seul fil, du carton à la classe</span><span lang="en">One thread, from the box to the classroom</span></h2><p class="lead" lang="fr">FilRouge réunit tout ce qu'il faut pour réussir l'impression 3D dans un établissement, au même endroit.</p><p class="lead" lang="en">FilRouge brings together everything a school needs to succeed with 3D printing, in one place.</p></div></div>
+    <ol class="route">
+      <li class="stop"><div class="node"><svg class="i" aria-hidden="true"><use href="#i-printer"/></svg></div><h3><span lang="fr">Équiper</span><span lang="en">Equip</span></h3><p lang="fr">Imprimantes, filament et packs complets, installés par un partenaire de votre région.</p><p lang="en">Printers, filament and complete packs, installed by a partner in your region.</p><a href="#boutique"><span lang="fr">La boutique</span><span lang="en">The shop</span></a></li>
+      <li class="stop"><div class="node"><svg class="i" aria-hidden="true"><use href="#i-badge"/></svg></div><h3><span lang="fr">Se former</span><span lang="en">Train</span></h3><p lang="fr">Une certification en ligne en trois niveaux, à votre rythme, pour enseigner en confiance.</p><p lang="en">A three-level online certification, at your own pace, to teach with confidence.</p><a href="#certification"><span lang="fr">La certification</span><span lang="en">Certification</span></a></li>
+      <li class="stop"><div class="node"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg></div><h3><span lang="fr">Enseigner</span><span lang="en">Teach</span></h3><p lang="fr">Des projets prêts à l'emploi : fiche enseignant, fiche élève, diaporama, fichiers et grille d'évaluation.</p><p lang="en">Ready-made projects: teacher guide, student sheet, slides, files and assessment rubric.</p><a href="#projets"><span lang="fr">Les projets</span><span lang="en">Projects</span></a></li>
+      <li class="stop"><div class="node"><svg class="i" aria-hidden="true"><use href="#i-trophy"/></svg></div><h3><span lang="fr">Relever le défi</span><span lang="en">Take the challenge</span></h3><p lang="fr">Le Défi Coup de Main : vos élèves conçoivent un objet qui aide une personne au quotidien.</p><p lang="en">The Helping Hand Challenge: students design an object that helps someone in daily life.</p><a href="#defi"><span lang="fr">Le défi</span><span lang="en">The challenge</span></a></li>
+    </ol>
+  </div>
+
+  <div class="band soft">
+    <div class="hd"><div><h2><span lang="fr">Des projets prêts à imprimer</span><span lang="en">Projects ready to print</span></h2><p class="lead" lang="fr">De 2 à 8 heures, du porte-clés à la main robotique.</p><p class="lead" lang="en">From 2 to 8 hours, from a keyring to a robotic hand.</p></div><a class="btn ghost" href="#projets"><span lang="fr">Voir les <span class="nproj"></span> projets</span><span lang="en">See all <span class="nproj"></span> projects</span></a></div>
+    <div class="grid" id="feat"></div>
+  </div>
+
+  <div class="band">
+    <div class="split">
+      <div>
+        <h2><span lang="fr">Faire cours en français, en anglais, ou les deux</span><span lang="en">Teach in French, in English, or both</span></h2>
+        <p class="lead" lang="fr">Chaque projet est rédigé dans les deux langues, avec un glossaire technique et des consignes en anglais simple pour les élèves. Idéal pour l'enseignement d'une discipline en langue étrangère comme pour accueillir des élèves allophones.</p>
+        <p class="lead" lang="en">Every project is written in both languages, with a technical glossary and plain-English instructions for students. Ideal for teaching a subject through a foreign language or welcoming students who are still learning French.</p>
+        <ul class="ck" style="margin:22px 0 26px">
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span lang="fr">Fiches élève FR et EN, côte à côte ou séparées</span><span lang="en">Student sheets in FR and EN, side by side or separate</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span lang="fr">Glossaire de <span class="nterms"></span> termes techniques, cherchable</span><span lang="en">Searchable glossary of <span class="nterms"></span> technical terms</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span lang="fr">Certification suivie en français ou en anglais</span><span lang="en">Certification available in French or English</span></li>
+        </ul>
+        <a class="btn ghost" href="#ressources" data-act="restab" data-tab="gloss"><span lang="fr">Ouvrir le glossaire</span><span lang="en">Open the glossary</span></a>
+      </div>
+      <div class="panel">
+        <div class="row" style="justify-content:space-between;margin-bottom:8px"><b id="vocTitle"></b><span class="chip">FR · EN</span></div>
+        <div class="scroll"><table class="voc" id="vocSample"></table></div>
+        <p class="fine" style="margin:12px 0 0" lang="fr">Extrait du vocabulaire du projet Engrenages.</p>
+        <p class="fine" style="margin:12px 0 0" lang="en">Sample vocabulary from the Gears project.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="band soft">
+    <div class="hd"><div><h2><span lang="fr">Pensé pour les programmes français</span><span lang="en">Built for the French curriculum</span></h2><p class="lead" lang="fr">Chaque projet indique le niveau, la discipline et les compétences travaillées.</p><p class="lead" lang="en">Each project states its level, subject and the skills it develops.</p></div></div>
+    <div class="scroll"><table class="stack" id="lvlTable"></table></div>
+  </div>
+
+  <div class="band redband">
+    <div class="split">
+      <div>
+        <h2><span lang="fr">Devenez enseignant certifié FilRouge</span><span lang="en">Become a FilRouge certified teacher</span></h2>
+        <p class="lead" style="color:#ffe3e0" lang="fr">Trois niveaux en ligne, des fondamentaux à la formation de vos collègues. Chaque niveau validé donne une attestation et un badge numérique à partager.</p>
+        <p class="lead" style="color:#ffe3e0" lang="en">Three online levels, from the basics to training your colleagues. Each level earns a certificate and a digital badge you can share.</p>
+        <ul class="ck" style="margin:22px 0 28px" id="certTeaser"></ul>
+        <a class="btn white" href="#certification"><span lang="fr">Découvrir la certification</span><span lang="en">Explore certification</span></a>
+      </div>
+      <div style="display:grid;place-items:center"><svg viewBox="0 0 260 280" style="width:min(320px,80%)" aria-hidden="true" class="medal"></svg></div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="split">
+      <div>
+        <h2><span lang="fr">Défi Coup de Main 2026–2027</span><span lang="en">Helping Hand Challenge 2026–2027</span></h2>
+        <p class="lead" lang="fr">Les élèves rencontrent une personne en situation de handicap, comprennent son besoin et lui impriment une aide technique. Ouvert du collège au post-bac.</p>
+        <p class="lead" lang="en">Students meet a person with a disability, understand their need and print an assistive device for them. Open to all secondary and higher-education students.</p>
+        <div class="row"><a class="btn" href="#defi"><span lang="fr">Inscrire ma classe</span><span lang="en">Register my class</span></a><a class="btn ghost" href="#defi"><span lang="fr">Règlement et calendrier</span><span lang="en">Rules and dates</span></a></div>
+      </div>
+      <div class="panel" style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 22px;align-items:center">
+        <div class="big" style="color:var(--red-t)" id="dLeft"></div>
+        <div><b id="dLabel"></b><p class="fine" style="margin:4px 0 0" id="dDate"></p></div>
+        <div style="grid-column:1/-1;border-top:1px solid var(--line);padding-top:14px;margin-top:8px"><ol class="tl" id="tlMini"></ol></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band blue">
+    <div class="split">
+      <h2 style="margin:0"><span lang="fr">Prêt à lancer l'atelier 3D de votre établissement ?</span><span lang="en">Ready to launch your school's 3D workshop?</span></h2>
+      <div>
+        <p class="lead" lang="fr">Parcourez les seize projets, ou équipez votre atelier dans la boutique.</p>
+        <p class="lead" lang="en">Browse all sixteen projects, or equip your workshop in the shop.</p>
+        <div class="row"><a class="btn" href="#projets"><span lang="fr">Explorer les projets</span><span lang="en">Browse projects</span></a><a class="btn lite" href="#boutique"><span lang="fr">Voir la boutique</span><span lang="en">Visit the shop</span></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJETS -->
+<section class="view" id="v-projets" data-view="projets" hidden>
+  <div class="vhead">
+    <h1><span lang="fr">Bibliothèque de projets</span><span lang="en">Project library</span></h1>
+    <p class="lead" lang="fr">Chaque projet contient une fiche enseignant, des fiches élève en français et en anglais, un diaporama, les fichiers 3D et une grille d'évaluation.</p>
+    <p class="lead" lang="en">Each project includes a teacher guide, student sheets in French and English, slides, 3D files and an assessment rubric.</p>
+    <div class="search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input class="inp" id="q" type="search" autocomplete="off" data-ph-fr="Rechercher : engrenage, pont, Tinkercad…" data-ph-en="Search: gear, bridge, Tinkercad…" data-al-fr="Rechercher un projet" data-al-en="Search projects"></div>
+  </div>
+  <div class="band" style="padding-top:32px">
+    <div class="filters" id="filters"></div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="grid" id="lib"></div>
+  </div>
+</section>
+
+<!-- CERTIFICATION -->
+<section class="view" id="v-certification" data-view="certification" hidden>
+  <div class="vhead">
+    <div class="vgrid">
+      <div>
+        <h1><span lang="fr">Certification enseignant</span><span lang="en">Teacher certification</span></h1>
+        <p class="lead" lang="fr">Une formation en ligne, pratique et honnête sur les difficultés du terrain. Vous apprenez sur votre propre imprimante, puis vous concevez et animez votre première séance.</p>
+        <p class="lead" lang="en">Practical online training that is honest about real classroom challenges. You learn on your own printer, then design and teach your first lesson.</p>
+        <ol class="steps" style="margin-top:22px">
+          <li><span class="k">1</span><div><b lang="fr">Choisissez votre niveau</b><b lang="en">Choose your level</b><span lang="fr">Fondamentaux, conception avancée ou formateur.</span><span lang="en">Fundamentals, advanced design or lead trainer.</span></div></li>
+          <li><span class="k">2</span><div><b lang="fr">Suivez les modules à votre rythme</b><b lang="en">Work through modules at your pace</b><span lang="fr">Vidéos courtes, exercices pratiques, quiz.</span><span lang="en">Short videos, hands-on exercises, quizzes.</span></div></li>
+          <li><span class="k">3</span><div><b lang="fr">Rendez votre projet final</b><b lang="en">Submit your final project</b><span lang="fr">Une séance réelle, relue par un formateur.</span><span lang="en">A real lesson, reviewed by a trainer.</span></div></li>
+          <li><span class="k">4</span><div><b lang="fr">Recevez attestation et badge</b><b lang="en">Get your certificate and badge</b><span lang="fr">À joindre à votre dossier de formation.</span><span lang="en">For your professional development record.</span></div></li>
+        </ol>
+      </div>
+      <div style="display:grid;place-items:center"><svg viewBox="0 0 260 280" style="width:min(300px,70%)" aria-hidden="true" class="medal"></svg></div>
+    </div>
+  </div>
+  <div class="band">
+    <h2><span lang="fr">Trois niveaux</span><span lang="en">Three levels</span></h2>
+    <div class="levels" id="levels"></div>
+    <div class="split" style="align-items:start">
+      <div>
+        <h3 id="modTitle" style="font-size:26px"></h3>
+        <div id="modProg"></div>
+        <ul class="mods" id="mods"></ul>
+        <div class="row" style="margin-top:20px" id="modCta"></div>
+      </div>
+      <div>
+        <h3 style="font-size:26px"><span lang="fr">Questions fréquentes</span><span lang="en">Frequently asked questions</span></h3>
+        <div id="certFaq"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEFI -->
+<section class="view" id="v-defi" data-view="defi" hidden>
+  <div class="vhead">
+    <div class="vgrid">
+      <div>
+        <h1><span lang="fr">Défi Coup de Main 2026–2027</span><span lang="en">Helping Hand Challenge 2026–2027</span></h1>
+        <p class="lead" lang="fr">Un concours national gratuit : les élèves conçoivent et impriment une aide technique pour une personne réelle de leur entourage, en suivant une démarche de design centrée sur l'usager.</p>
+        <p class="lead" lang="en">A free national competition: students design and print an assistive device for a real person they know, following a user-centred design process.</p>
+        <div class="row"><button type="button" class="btn" data-act="scroll" data-to="defiForm"><span lang="fr">Inscrire ma classe</span><span lang="en">Register my class</span></button><button type="button" class="btn lite" data-act="proj" data-id="aide-technique"><span lang="fr">Voir le projet pédagogique</span><span lang="en">View the teaching project</span></button></div>
+      </div>
+      <div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 20px;align-items:center">
+        <div class="big" id="dLeft2"></div>
+        <div><b id="dLabel2"></b><p style="margin:4px 0 0" id="dDate2"></p></div>
+      </div>
+    </div>
+  </div>
+  <div class="band">
+    <div class="split" style="align-items:start">
+      <div>
+        <h2><span lang="fr">Calendrier</span><span lang="en">Timeline</span></h2>
+        <ol class="tl" id="tl"></ol>
+      </div>
+      <div>
+        <h2><span lang="fr">Catégories et prix</span><span lang="en">Categories and prizes</span></h2>
+        <div class="scroll"><table class="stack" id="cats"></table></div>
+        <ul class="ck" style="margin-top:20px" id="prizes"></ul>
+      </div>
+    </div>
+  </div>
+  <div class="band soft">
+    <h2><span lang="fr">Des idées pour démarrer</span><span lang="en">Ideas to get started</span></h2>
+    <p class="lead" lang="fr">Les meilleurs projets partent d'un besoin concret, observé avec la personne.</p>
+    <p class="lead" lang="en">The best projects start from a real need, observed together with the person.</p>
+    <div class="grid" id="ideas" style="margin-top:26px"></div>
+  </div>
+  <div class="band" id="defiForm">
+    <div class="split" style="align-items:start">
+      <div>
+        <h2><span lang="fr">Inscrire ma classe</span><span lang="en">Register my class</span></h2>
+        <p class="lead" lang="fr">L'inscription est gratuite et se fait en un clic, sans rien remplir.</p>
+        <p class="lead" lang="en">Registration is free and takes one click, with nothing to fill in.</p>
+        <ul class="ck">
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span lang="fr">Une à dix équipes de 2 à 4 élèves par établissement</span><span lang="en">One to ten teams of 2 to 4 students per school</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span lang="fr">Dossier final en français ou en anglais</span><span lang="en">Final portfolio in French or English</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span lang="fr">Accord écrit de la personne accompagnée requis</span><span lang="en">Written consent from the person you help is required</span></li>
+        </ul>
+      </div>
+      <div class="panel" id="defiBox"></div>
+    </div>
+  </div>
+</section>
+
+<!-- BOUTIQUE -->
+<section class="view" id="v-boutique" data-view="boutique" hidden>
+  <div class="vhead">
+    <h1><span lang="fr">Boutique</span><span lang="en">Shop</span></h1>
+    <p class="lead" lang="fr">Du matériel choisi pour la classe : fiable, sûr, facile à prendre en main. Livraison, installation et formation par votre partenaire régional.</p>
+    <p class="lead" lang="en">Equipment chosen for the classroom: reliable, safe and easy to learn. Delivery, installation and training by your regional partner.</p>
+  </div>
+  <div class="band" style="padding-top:32px">
+    <div class="pills" id="shopCats" role="group"></div>
+    <div class="grid" id="shop"></div>
+    <p class="fine" style="margin-top:26px" lang="fr">Prix hors taxes. Les achats sont pour de faux : rien n'est payé ni livré.</p>
+    <p class="fine" style="margin-top:26px" lang="en">Prices exclude VAT. Purchases are just pretend: nothing is charged or delivered.</p>
+  </div>
+</section>
+
+<!-- RESEAU -->
+<section class="view" id="v-reseau" data-view="reseau" hidden>
+  <div class="vhead">
+    <h1><span lang="fr">Un réseau dans toute la France</span><span lang="en">A network across France</span></h1>
+    <p class="lead" lang="fr">Dans chaque région, un partenaire FilRouge installe le matériel, forme les équipes et assure la maintenance. Choisissez votre région sur la carte.</p>
+    <p class="lead" lang="en">In every region, a FilRouge partner installs equipment, trains staff and handles servicing. Pick your region on the map.</p>
+  </div>
+  <div class="band">
+    <div class="mapgrid">
+      <svg id="hexmap" viewBox="0 0 460 470" role="group" aria-label="Carte des régions"></svg>
+      <div class="panel" id="region" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESSOURCES -->
+<section class="view" id="v-ressources" data-view="ressources" hidden>
+  <div class="vhead">
+    <h1><span lang="fr">Ressources</span><span lang="en">Resources</span></h1>
+    <p class="lead" lang="fr">Le guide de l'enseignant, un glossaire bilingue, des webinaires gratuits et une communauté d'enseignants pour avancer ensemble.</p>
+    <p class="lead" lang="en">The teacher's guide, a bilingual glossary, free webinars and a teacher community to move forward together.</p>
+  </div>
+  <div class="band" style="padding-top:28px">
+    <div class="tabs" role="tablist" id="resTabs">
+      <button type="button" role="tab" data-act="restab" data-tab="guide"><span lang="fr">Guide de l'enseignant</span><span lang="en">Teacher's guide</span></button>
+      <button type="button" role="tab" data-act="restab" data-tab="gloss"><span lang="fr">Glossaire FR · EN</span><span lang="en">FR · EN glossary</span></button>
+      <button type="button" role="tab" data-act="restab" data-tab="webi"><span lang="fr">Webinaires</span><span lang="en">Webinars</span></button>
+      <button type="button" role="tab" data-act="restab" data-tab="forum"><span lang="fr">Communauté</span><span lang="en">Community</span></button>
+    </div>
+    <div id="resPanel"></div>
+  </div>
+</section>
+
+<!-- TARIFS -->
+<section class="view" id="v-tarifs" data-view="tarifs" hidden>
+  <div class="vhead">
+    <h1><span lang="fr">Des tarifs clairs, pensés pour l'école</span><span lang="en">Clear pricing, built for schools</span></h1>
+    <p class="lead" lang="fr">Commencez gratuitement. Passez à l'offre enseignant ou établissement quand vous êtes prêt.</p>
+    <p class="lead" lang="en">Start free. Move to the teacher or school plan when you are ready.</p>
+  </div>
+  <div class="band">
+    <div class="plans" id="plans"></div>
+  </div>
+  <div class="band soft">
+    <h2><span lang="fr">Comparer les offres</span><span lang="en">Compare plans</span></h2>
+    <div class="scroll panel" style="padding:8px 14px"><table class="cmp" id="cmp"></table></div>
+  </div>
+  <div class="band">
+    <div class="split" style="align-items:start">
+      <div>
+        <h2><span lang="fr">Certification seule</span><span lang="en">Certification only</span></h2>
+        <p class="lead" lang="fr">Vous avez déjà votre matériel et vos projets ? Inscrivez-vous à un niveau de certification sans abonnement.</p>
+        <p class="lead" lang="en">Already have equipment and projects? Enrol in a certification level without a subscription.</p>
+        <div class="scroll"><table id="certPrices"></table></div>
+      </div>
+      <div>
+        <h2><span lang="fr">Questions</span><span lang="en">Questions</span></h2>
+        <div id="priceFaq"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- A PROPOS -->
+<section class="view" id="v-apropos" data-view="apropos" hidden>
+  <div class="vhead">
+    <h1><span lang="fr">L'impression 3D au service des apprentissages</span><span lang="en">3D printing that serves learning</span></h1>
+    <p class="lead" lang="fr">FilRouge est née d'un constat simple : beaucoup d'établissements possèdent une imprimante 3D, peu l'utilisent vraiment en cours. Il manquait un fil conducteur.</p>
+    <p class="lead" lang="en">FilRouge started from a simple observation: many schools own a 3D printer, few really use it in lessons. What was missing was a common thread.</p>
+  </div>
+  <div class="band">
+    <div class="split" style="align-items:start">
+      <div>
+        <h2><span lang="fr">Notre mission</span><span lang="en">Our mission</span></h2>
+        <p lang="fr">Donner à chaque enseignant, quelle que soit sa discipline, les moyens de faire concevoir et fabriquer ses élèves. Nous réunissons sur une même plateforme le matériel, la formation, les projets pédagogiques et un réseau de partenaires locaux, comme le font les meilleures plateformes internationales, mais pensé pour l'école française : ses programmes, ses niveaux, ses achats publics et ses deux langues de travail.</p>
+        <p lang="en">To give every teacher, whatever their subject, the means to let students design and make. We bring equipment, training, teaching projects and a network of local partners together on one platform, as the best international platforms do, but designed for French schools: their curriculum, their levels, their public purchasing and their two working languages.</p>
+        <p lang="fr">Nous pensons que l'anglais technique s'apprend mieux en fabriquant, et que les sciences de l'ingénieur s'apprennent mieux avec un objet entre les mains.</p>
+        <p lang="en">We believe technical English is best learned by making things, and engineering is best learned with an object in your hands.</p>
+      </div>
+      <div class="panel">
+        <h3><span lang="fr">Nos engagements</span><span lang="en">Our commitments</span></h3>
+        <ul class="ck">
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span lang="fr"><b>Honnêteté :</b> nos ressources parlent aussi des difficultés, pas seulement des réussites.</span><span lang="en"><b>Honesty:</b> our resources cover the difficulties too, not just the successes.</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span lang="fr"><b>Proximité :</b> un interlocuteur dans votre région pour l'installation et la maintenance.</span><span lang="en"><b>Local support:</b> a contact in your region for installation and servicing.</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span lang="fr"><b>Données protégées :</b> hébergement en France, conformité RGPD, aucun compte élève obligatoire.</span><span lang="en"><b>Data protection:</b> hosted in France, GDPR-compliant, no student accounts required.</span></li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span lang="fr"><b>Sobriété :</b> filament recyclé, réparation plutôt que remplacement, impressions utiles.</span><span lang="en"><b>Sustainability:</b> recycled filament, repair over replacement, useful prints.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="band soft">
+    <h2><span lang="fr">Pourquoi l'impression 3D à l'école</span><span lang="en">Why 3D printing at school</span></h2>
+    <div class="grid" style="margin-top:24px">
+      <div class="panel"><h3><span lang="fr">Rendre l'abstrait concret</span><span lang="en">Make the abstract concrete</span></h3><p class="muted" lang="fr">Un rapport d'engrenages, une échelle ou un volume se comprennent mieux quand on les tient.</p><p class="muted" lang="en">A gear ratio, a scale or a volume makes more sense when you can hold it.</p></div>
+      <div class="panel"><h3><span lang="fr">Apprendre de ses erreurs</span><span lang="en">Learn from mistakes</span></h3><p class="muted" lang="fr">Un prototype raté est une donnée : on mesure, on comprend, on améliore.</p><p class="muted" lang="en">A failed prototype is data: measure it, understand it, improve it.</p></div>
+      <div class="panel"><h3><span lang="fr">Relier les disciplines</span><span lang="en">Connect subjects</span></h3><p class="muted" lang="fr">Technologie, maths, sciences, histoire et langues se retrouvent autour d'un même objet.</p><p class="muted" lang="en">Technology, maths, science, history and languages meet around one object.</p></div>
+      <div class="panel"><h3><span lang="fr">Préparer aux métiers</span><span lang="en">Prepare for careers</span></h3><p class="muted" lang="fr">La fabrication additive est déjà utilisée dans l'industrie, la santé et l'aéronautique.</p><p class="muted" lang="en">Additive manufacturing is already used in industry, healthcare and aerospace.</p></div>
+    </div>
+  </div>
+  <div class="band blue">
+    <div class="split">
+      <h2 style="margin:0"><span lang="fr">Envie d'essayer ?</span><span lang="en">Want to try it?</span></h2>
+      <div class="row"><a class="btn" href="#projets"><span lang="fr">Explorer les projets</span><span lang="en">Browse projects</span></a><a class="btn lite" href="#boutique"><span lang="fr">Voir la boutique</span><span lang="en">Visit the shop</span></a></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="fgrid">
+    <div>
+      <a class="brand" href="#accueil" aria-label="FilRouge"><svg aria-hidden="true"><use href="#mark"/></svg><span class="wm">fil<b>rouge</b></span></a>
+      <p style="margin-top:14px;font-size:15px" lang="fr">La plateforme française de l'impression 3D à l'école : projets, certification, matériel et réseau.</p>
+      <p style="margin-top:14px;font-size:15px" lang="en">The French platform for 3D printing in schools: projects, certification, equipment and network.</p>
+    </div>
+    <div><h4><span lang="fr">Plateforme</span><span lang="en">Platform</span></h4><ul><li><a href="#projets"><span lang="fr">Projets</span><span lang="en">Projects</span></a></li><li><a href="#certification">Certification</a></li><li><a href="#defi"><span lang="fr">Défi Coup de Main</span><span lang="en">Helping Hand Challenge</span></a></li><li><a href="#tarifs"><span lang="fr">Tarifs</span><span lang="en">Pricing</span></a></li></ul></div>
+    <div><h4><span lang="fr">Équipement</span><span lang="en">Equipment</span></h4><ul><li><a href="#boutique"><span lang="fr">Boutique</span><span lang="en">Shop</span></a></li><li><a href="#reseau"><span lang="fr">Réseau régional</span><span lang="en">Regional network</span></a></li></ul></div>
+    <div><h4>FilRouge</h4><ul><li><a href="#apropos"><span lang="fr">À propos</span><span lang="en">About</span></a></li><li><a href="#ressources"><span lang="fr">Ressources</span><span lang="en">Resources</span></a></li></ul></div>
+  </div>
+  <div class="fbase">
+    <span>© 2026 FilRouge</span>
+    <span lang="fr">Site de démonstration : produits, partenaires et prix sont fictifs, les achats sont pour de faux. Un clic sur le logo remet le site à zéro.</span>
+    <span lang="en">Demo site: products, partners and prices are fictitious, and purchases are just pretend. Click the logo to reset the site.</span>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim" hidden data-act="closecart"></div>
+<aside class="drawer" id="cart" aria-labelledby="cartH" role="dialog" aria-modal="true">
+  <div class="dh"><h2 id="cartH"><span lang="fr">Panier</span><span lang="en">Basket</span></h2><button type="button" class="mx" style="position:static;margin:0" data-act="closecart" data-al-fr="Fermer" data-al-en="Close"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div class="db" id="cartBody"></div>
+  <div class="df" id="cartFoot"></div>
+</aside>
+
+<div class="modal" id="modal" hidden>
+  <div class="mbox" role="dialog" aria-modal="true" aria-label="FilRouge" id="mbox">
+    <button type="button" class="mx" data-act="close" data-al-fr="Fermer" data-al-en="Close"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <div id="mbody"></div>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="fx.js"></script>
+</body>
+</html>
